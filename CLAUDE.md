@@ -25,7 +25,9 @@ https://lifeboatlabs.github.io/done-with-publisher/ (GitHub Pages, `main` branch
 
 ## Next
 1. Draw EMF drawings too (WMF is done).
-2. Keep the layout: read page and shape positions from the `Contents` stream, and make a PDF.
+2. Don't build a layout engine: Pubwork (free, open source, in-browser, built on libmspub), PubOut, PubKeep, LibreOffice
+   and Affinity already keep the layout (Office-Watch's guide, Nov 2026). The page points people to them for that.
+   This tool's job is the simple one: words, pictures and a Word file.
 
 ## Tests
 `node tests/unit.test.js` (no dependencies). Run before pushing.

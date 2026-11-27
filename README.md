@@ -18,9 +18,9 @@ It works with files from Publisher 98 and newer, and it has been tested on files
 
 ## What doesn't come across yet
 
-The layout: where things sat on the page, and the fonts and colours. The words and pictures come back in order, so you can lay them out again in Word, Canva or anything else. Keeping the layout is the next thing we're working on.
+The layout: where things sat on the page, and the fonts and colours. The words and pictures come back in order, so you can lay them out again in Word, Canva or anything else.
 
-If you need the page exactly as it was, and any computer still has Publisher 2021 or older, open the file there and save it as a PDF. [LibreOffice](https://www.libreoffice.org/) can also open `.pub` files with most of their layout.
+If you need the layout, these free tools keep more of it: [Pubwork](https://pubwork.app/) (also in your browser, no upload), [LibreOffice](https://www.libreoffice.org/) Draw, or any copy of Publisher 2021 or older (save the file as a PDF).
 
 ## Your files stay with you
 
