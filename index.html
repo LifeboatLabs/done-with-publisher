@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="color-scheme" content="light">
+  <title>Done With Publisher: open your Publisher files without Publisher</title>
+  <meta name="description" content="Microsoft Publisher stopped working in October 2026. Open your .pub newsletters, flyers and posters for free, right in your browser, and get the words, the pictures and a Word file back. Nothing is uploaded.">
+  <meta property="og:title" content="Done With Publisher">
+  <meta property="og:description" content="Can't open your Publisher files any more? Get your words and pictures back, free, in your browser. Nothing is uploaded.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lifeboatlabs.github.io/done-with-publisher/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@Lifeboat_labs">
+  <link rel="canonical" href="https://lifeboatlabs.github.io/done-with-publisher/">
+  <link rel="icon" href="favicon.svg?v=1" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="zip.js?v=1" defer></script>
+  <script src="core.js?v=1" defer></script>
+  <script src="app.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="./">Done With Publisher</a>
+      <nav class="header-links" aria-label="About this site">
+        <a href="https://github.com/LifeboatLabs/done-with-publisher">Source code</a>
+        <a href="https://lifeboatlabs.github.io/tip/">Leave a tip</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="pasteboard">
+    <div class="ruler" aria-hidden="true"></div>
+    <section class="page" aria-labelledby="title">
+      <span class="crop tl" aria-hidden="true"></span><span class="crop tr" aria-hidden="true"></span>
+      <span class="crop bl" aria-hidden="true"></span><span class="crop br" aria-hidden="true"></span>
+
+      <p class="kicker">Microsoft Publisher stopped working on 1&nbsp;October&nbsp;2026.</p>
+      <h1 id="title">Get your Publisher files back.</h1>
+      <p class="lede">Can't open your .pub newsletters, flyers or posters any more? Put them here. You'll get the words and pictures back, and a Word file you can keep editing. It's free, and your files never leave your computer.</p>
+
+      <div class="drop" id="drop">
+        <input type="file" id="files" accept=".pub,application/x-mspublisher,application/vnd.ms-publisher" multiple class="visually-hidden">
+        <p class="drop-title">Drop your .pub files here</p>
+        <p class="drop-or">or</p>
+        <label for="files" class="button">Choose .pub files</label>
+        <p class="drop-small">You can pick lots at once. Files from Publisher 98 and newer work.</p>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+
+      <div id="all" class="all" hidden>
+        <button type="button" class="button" id="download-all">Download all of them (.zip)</button>
+        <button type="button" class="button button-quiet" id="clear">Start again</button>
+      </div>
+      <div id="results" class="results"></div>
+
+      <div class="bar" aria-hidden="true"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+    </section>
+
+    <section class="notes" aria-labelledby="get-title">
+      <h2 id="get-title">What you get</h2>
+      <ul class="gets">
+        <li><strong>A Word file</strong> with your words and pictures, ready to edit or print.</li>
+        <li><strong>The words on their own</strong>, as a text file you can paste anywhere.</li>
+        <li><strong>Every picture</strong> as its own file, at its full size.</li>
+      </ul>
+
+      <h2>What doesn't come across yet</h2>
+      <p>The layout: where things sat on the page, and the fonts and colours. Your words and pictures come back in order, so you can lay them out again in Word, Canva or anything else. We're working on keeping the layout too.</p>
+
+      <h2>Need the page exactly as it was?</h2>
+      <p>If any computer still has Publisher 2021 or older, open the file there and choose <strong>File</strong>, then <strong>Save As</strong>, then <strong>PDF</strong>. Those copies of Publisher keep working, and Microsoft has <a href="https://support.microsoft.com/en-us/publisher/microsoft-publisher-will-no-longer-be-supported-after-october-2026">a script for converting lots of files at once</a>. The free <a href="https://www.libreoffice.org/">LibreOffice</a> can also open .pub files with most of their layout.</p>
+
+      <h2>Your files stay with you</h2>
+      <p>Nothing is uploaded. This page reads your files inside your own browser. It has no server and isn't allowed to send anything anywhere. Once it has loaded, it even works with your internet turned off.</p>
+
+      <h2>Questions</h2>
+      <details>
+        <summary>Is it really free?</summary>
+        <p>Yes. It's made by Lifeboat Labs, who make free tools for when something you rely on shuts down. There are no adverts and no sign-up.</p>
+      </details>
+      <details>
+        <summary>Why do some pictures say "Drawing"?</summary>
+        <p>Clip art in Publisher is usually a kind of drawing (WMF or EMF) that web browsers can't show. It's still there: it's in your Word file, and in the zip as its own file, which Word, PowerPoint and LibreOffice can open.</p>
+      </details>
+      <details>
+        <summary>Where are my .pub files?</summary>
+        <p>On Windows, open File Explorer, click in the search box at the top right, and type <strong>*.pub</strong>. Check your Documents folder, OneDrive and any USB sticks too.</p>
+      </details>
+      <details>
+        <summary>It said it couldn't read my file</summary>
+        <p>The file may be damaged, or from a version of Publisher older than Publisher 98. If you think it should work, please <a href="https://github.com/LifeboatLabs/done-with-publisher/issues">tell us</a>. You don't need to send the file.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-links">
+        <a href="https://lifeboatlabs.github.io/">Lifeboat Labs</a>
+        <a href="https://github.com/LifeboatLabs/done-with-publisher">Source code</a>
+        <a href="https://lifeboatlabs.github.io/tip/">Leave a tip</a>
+        <a href="https://x.com/Lifeboat_labs">Follow us on X</a>
+        <a href="https://www.reddit.com/user/Natural_Ad5072/">Reddit</a>
+      </p>
+      <p>Not affiliated with Microsoft. Microsoft Publisher is a trademark of Microsoft.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,179 @@
+/* Done With Publisher: pages on Publisher's grey pasteboard, with printer's
+   crop marks, a ruler, and the drop area drawn as a selected frame. */
+
+@font-face { font-family: "Atkinson Next"; src: url("atkinson-next-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url("atkinson-next-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url("atkinson-next-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+:root {
+  --board: #c9ced4;
+  --board-line: #aeb5bd;
+  --paper: #ffffff;
+  --ink: #000000;
+  --text: #2e3033;
+  --soft: #5b6066;
+  --rule: #d5d9de;
+  --cyan: #009fe3;
+  --magenta: #e4007c;
+  --yellow: #ffe500;
+  --focus: #0072c6;
+  --error: #b3261e;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--board);
+  color: var(--text);
+  font: 400 1.125rem/1.6 "Atkinson Next", system-ui, sans-serif;
+}
+a { color: inherit; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 0.5rem; background: var(--paper); padding: 0.5rem 1rem; z-index: 10; }
+.skip:focus { left: 0.5rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.wrap { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem; }
+.site-header { padding: 1rem 0 0.5rem; }
+.header-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.brand { font-weight: 800; text-decoration: none; color: var(--ink); font-size: 1.1rem; }
+.header-links { display: flex; gap: 1.25rem; font-size: 1rem; }
+
+/* The pasteboard, with a ruler across the top like Publisher's. */
+.pasteboard { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem 3rem; }
+.ruler {
+  height: 1.1rem;
+  margin: 0 0 2.25rem;
+  border-bottom: 1px solid var(--board-line);
+  background:
+    repeating-linear-gradient(to right, var(--board-line) 0 1px, transparent 1px 96px) bottom left / 100% 100% no-repeat,
+    repeating-linear-gradient(to right, var(--board-line) 0 1px, transparent 1px 48px) bottom left / 100% 60% no-repeat,
+    repeating-linear-gradient(to right, var(--board-line) 0 1px, transparent 1px 12px) bottom left / 100% 30% no-repeat;
+}
+
+/* A page, with crop marks just outside each corner. */
+.page {
+  position: relative;
+  background: var(--paper);
+  padding: clamp(1.5rem, 5vw, 4rem);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08), 0 12px 28px -18px rgba(23, 30, 38, 0.55);
+}
+.crop { position: absolute; width: 1.75rem; height: 1.75rem; }
+.crop::before, .crop::after { content: ""; position: absolute; background: var(--ink); }
+.crop::before { width: 1.25rem; height: 1px; }
+.crop::after { width: 1px; height: 1.25rem; }
+.crop.tl { top: -1.75rem; left: -1.75rem; } .crop.tl::before { bottom: 0.5rem; left: 0; } .crop.tl::after { right: 0.5rem; top: 0; }
+.crop.tr { top: -1.75rem; right: -1.75rem; } .crop.tr::before { bottom: 0.5rem; right: 0; } .crop.tr::after { left: 0.5rem; top: 0; }
+.crop.bl { bottom: -1.75rem; left: -1.75rem; } .crop.bl::before { top: 0.5rem; left: 0; } .crop.bl::after { right: 0.5rem; bottom: 0; }
+.crop.br { bottom: -1.75rem; right: -1.75rem; } .crop.br::before { top: 0.5rem; right: 0; } .crop.br::after { left: 0.5rem; bottom: 0; }
+
+.kicker { margin: 0 0 0.75rem; color: var(--soft); font-weight: 700; }
+h1 {
+  margin: 0 0 1rem;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 7vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  max-width: 12ch;
+}
+.lede { font-size: clamp(1.15rem, 2.2vw, 1.35rem); max-width: 36rem; margin: 0 0 2rem; color: var(--text); }
+
+/* The drop area looks like a selected frame: dashed edge, eight handles. */
+.drop {
+  --h: var(--ink);
+  position: relative;
+  margin: 0.5rem 0 1rem;
+  padding: clamp(1.75rem, 5vw, 3rem) 1.5rem;
+  text-align: center;
+  border: 1.5px dashed var(--soft);
+  background-origin: border-box;
+  background-clip: border-box;
+  background:
+    linear-gradient(var(--h), var(--h)) top left / 9px 9px no-repeat,
+    linear-gradient(var(--h), var(--h)) top center / 9px 9px no-repeat,
+    linear-gradient(var(--h), var(--h)) top right / 9px 9px no-repeat,
+    linear-gradient(var(--h), var(--h)) center left / 9px 9px no-repeat,
+    linear-gradient(var(--h), var(--h)) center right / 9px 9px no-repeat,
+    linear-gradient(var(--h), var(--h)) bottom left / 9px 9px no-repeat,
+    linear-gradient(var(--h), var(--h)) bottom center / 9px 9px no-repeat,
+    linear-gradient(var(--h), var(--h)) bottom right / 9px 9px no-repeat;
+  background-origin: border-box;
+}
+.drop.over { --h: var(--cyan); border-color: var(--cyan); background-color: #eef8fd; }
+.drop-title { margin: 0; font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 800; color: var(--ink); }
+.drop-or { margin: 0.25rem 0 0.75rem; color: var(--soft); }
+.drop-small { margin: 1rem 0 0; color: var(--soft); font-size: 1rem; }
+
+.button {
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  padding: 0.8rem 1.25rem;
+  background: var(--ink);
+  color: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.button:hover { background: #2f3439; border-color: #2f3439; }
+.button-quiet { background: var(--paper); color: var(--ink); }
+.button-quiet:hover { background: #eef0f2; border-color: var(--ink); }
+.drop:focus-within .button { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.status { min-height: 1.6em; margin: 0 0 1rem; font-weight: 700; }
+.status.error { color: var(--error); }
+.all { display: flex; gap: 0.75rem; flex-wrap: wrap; margin: 0 0 1.5rem; }
+
+/* Each file comes back as its own proof. */
+.results { display: grid; gap: 1.5rem; }
+.proof { border: 1px solid var(--rule); padding: 1.25rem; }
+.proof h2 { margin: 0; font-size: 1.35rem; line-height: 1.25; color: var(--ink); overflow-wrap: anywhere; }
+.proof .facts { margin: 0.25rem 0 1rem; color: var(--soft); }
+.proof .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.25rem; }
+.proof .actions .button { font-size: 1rem; padding: 0.65rem 1rem; }
+.proof.failed { border-color: var(--error); }
+.proof.failed .facts { color: var(--error); }
+.thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.6rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.thumbs li { margin: 0; aspect-ratio: 1; background: #f1f3f5; border: 1px solid var(--rule); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.thumbs img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.thumbs .drawing { padding: 0.5rem; text-align: center; font-size: 0.9rem; line-height: 1.3; color: var(--soft); }
+.thumbs .drawing strong { display: block; color: var(--ink); font-size: 1rem; }
+.words-box summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.words { max-height: 22rem; overflow: auto; margin-top: 0.75rem; padding: 1rem; background: #f7f8f9; border: 1px solid var(--rule); font-size: 1rem; }
+.words p { margin: 0 0 0.6rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.words p:empty { min-height: 0.6rem; }
+
+/* Cyan, magenta, yellow and black, as at the foot of a printer's proof. */
+.bar { display: flex; gap: 0; margin-top: 2.5rem; width: 8rem; height: 0.7rem; }
+.bar span { flex: 1; }
+.bar .c { background: var(--cyan); } .bar .m { background: var(--magenta); } .bar .y { background: var(--yellow); } .bar .k { background: var(--ink); }
+
+/* The second page: what you get, limits, questions. */
+.notes { background: var(--paper); margin-top: 3rem; padding: clamp(1.5rem, 5vw, 3.5rem); box-shadow: 0 12px 28px -18px rgba(23, 30, 38, 0.55); }
+.notes h2 { margin: 2rem 0 0.5rem; font-size: 1.4rem; line-height: 1.25; color: var(--ink); }
+.notes h2:first-child { margin-top: 0; }
+.notes p { margin: 0 0 0.9rem; max-width: 40rem; }
+.gets { margin: 0; padding-left: 1.25rem; max-width: 40rem; }
+.gets li { margin-bottom: 0.4rem; }
+details { border-top: 1px solid var(--rule); padding: 0.75rem 0; max-width: 40rem; }
+details:last-of-type { border-bottom: 1px solid var(--rule); }
+summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+details p { margin: 0.6rem 0 0.2rem; }
+
+.site-footer { padding: 0 0 2.5rem; color: #3a3f45; font-size: 1rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+
+@media (max-width: 40rem) {
+  .crop { display: none; }
+  .ruler { margin-bottom: 1rem; }
+  .pasteboard { padding: 0 0.6rem 2rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: background-color 120ms ease; }
+}

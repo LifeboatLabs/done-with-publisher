@@ -1,0 +1,5 @@
+The .pub files and Sample.txt in this folder come from Apache POI's test data
+(https://github.com/apache/poi, test-data/publisher), licensed under the
+Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+damaged.pub is POI's clusterfuzz-testcase-minimized-POIHPBFFuzzer-4918886059278336.pub.
+They're only used by the tests; the page doesn't include them.
