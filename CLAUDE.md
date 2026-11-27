@@ -10,6 +10,8 @@ https://lifeboatlabs.github.io/done-with-publisher/ (GitHub Pages, `main` branch
 - `core.js`: compound file reader ([MS-CFB]), Quill text, Escher pictures ([MS-ODRAW]), the .docx writer and the zips.
   No browser APIs (inflate is passed in), so `tests/unit.test.js` runs it in Node.
 - `app.js`: the page's behaviour. `zip.js`: stored-only zip writer (from Done With To Do).
+- `wmf.js`: draws WMF clip art as SVG ([MS-WMF]: pens, brushes, polygons, ellipses, arcs, text, bitmaps; SRCAND
+  masks are skipped). Passed to `core.readPublisher` as `options.toSvg`; the zip gets an .svg beside each .wmf.
 - `styles.css`: pages on Publisher's grey pasteboard with a ruler, crop marks, a CMYK bar, and the drop area drawn as
   a selected frame with eight handles. Atkinson Hyperlegible Next (its zero is slashed by design).
 - `tests/fixtures`: sample .pub files from Apache POI (Apache-2.0, see NOTICE).
@@ -22,7 +24,7 @@ https://lifeboatlabs.github.io/done-with-publisher/ (GitHub Pages, `main` branch
 - Never send anything to a server of ours; there isn't one.
 
 ## Next
-1. Draw WMF/EMF clip art in the page (they're shown as "Drawing" tiles now).
+1. Draw EMF drawings too (WMF is done).
 2. Keep the layout: read page and shape positions from the `Contents` stream, and make a PDF.
 
 ## Tests

@@ -4,6 +4,7 @@
   'use strict';
   var core = window.DWP.core;
   var zip = window.DWP.zip;
+  var wmf = window.DWP.wmf;
   var $ = function (id) { return document.getElementById(id); };
   var done = []; // { fileName, result }
   var urls = [];
@@ -64,7 +65,9 @@
     var thumbs = el('ul', { class: 'thumbs', 'aria-label': 'Pictures' });
     result.pictures.forEach(function (p, i) {
       var label = 'Picture ' + (i + 1);
-      if (p.shows) {
+      if (p.svg) {
+        thumbs.appendChild(el('li', null, [el('img', { src: blobUrl(p.svg, 'image/svg+xml'), alt: label + ' (a drawing)', loading: 'lazy' })]));
+      } else if (p.shows) {
         thumbs.appendChild(el('li', null, [el('img', { src: blobUrl(p.data, p.mime), alt: label, loading: 'lazy' })]));
       } else {
         thumbs.appendChild(el('li', null, [el('div', { class: 'drawing' }, [
@@ -104,7 +107,7 @@
       say('Opening ' + f.name + (list.length > 1 ? ' (' + (i + 1) + ' of ' + list.length + ')' : '') + '…');
       try {
         if (!/\.pub$/i.test(f.name)) throw Object.assign(new Error("This isn't a .pub file."), { code: 'not-pub' });
-        var result = await core.readPublisher(new Uint8Array(await f.arrayBuffer()), inflate);
+        var result = await core.readPublisher(new Uint8Array(await f.arrayBuffer()), inflate, { toSvg: wmf.toSvg });
         if (result.words || result.pictures.length) done.push({ fileName: f.name, result: result });
         $('results').appendChild(card(f.name, result));
         ok++;

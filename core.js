@@ -17,7 +17,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  var VERSION = 1;
+  var VERSION = 2;
   var ENDOFCHAIN = 0xfffffffe;
   var FREESECT = 0xffffffff;
   var MAX_FILE = 200 * 1024 * 1024;
@@ -326,9 +326,11 @@
   /**
    * Opens a .pub file. inflate(bytes) -> Promise<Uint8Array> undoes zlib
    * compression (DecompressionStream in browsers, zlib in Node).
-   * Returns { paragraphs, words, pictures: [{ type, ext, mime, shows, word, data, emu }] }.
+   * options.toSvg(wmfBytes) -> { svg } | null draws WMF clip art (wmf.js).
+   * Returns { paragraphs, words, pictures: [{ type, ext, mime, shows, word, data, emu, svg }] }.
    */
-  async function readPublisher(input, inflate) {
+  async function readPublisher(input, inflate, options) {
+    var toSvg = options && options.toSvg;
     var cf = readCompoundFile(input);
     var quill = cf.read('Quill/QuillSub/CONTENTS');
     var hasPublisherParts = cf.read('Contents') || quill;
@@ -362,7 +364,11 @@
         var px = pixelSize(type, data);
         if (!emu && px) emu = [px[0] * 9525, px[1] * 9525]; // 96 pixels to the inch
         var k = KINDS[type];
-        pictures.push({ type: type, ext: k.ext, mime: k.mime, shows: k.shows, word: k.word, data: data, emu: emu, pixels: px });
+        var svg = null;
+        if (type === 'wmf' && toSvg) {
+          try { svg = (toSvg(data) || {}).svg || null; } catch (e) { svg = null; }
+        }
+        pictures.push({ type: type, ext: k.ext, mime: k.mime, shows: k.shows || !!svg, word: k.word, data: data, emu: emu, pixels: px, svg: svg });
       } catch (e) {
         skipped++;
       }
@@ -484,7 +490,9 @@
       { path: dir + '/' + name + ' (words only).txt', data: textFile(result.paragraphs) },
     ];
     result.pictures.forEach(function (p, i) {
-      files.push({ path: dir + '/pictures/picture ' + String(i + 1).padStart(2, '0') + '.' + p.ext, data: p.data });
+      var base = dir + '/pictures/picture ' + String(i + 1).padStart(2, '0');
+      files.push({ path: base + '.' + p.ext, data: p.data });
+      if (p.svg) files.push({ path: base + '.svg', data: p.svg }); // drawings also as SVG, which any browser opens
     });
     return files;
   }

@@ -7,10 +7,11 @@ const path = require('node:path');
 const zlib = require('node:zlib');
 const core = require('../core.js');
 const zip = require('../zip.js');
+const wmf = require('../wmf.js');
 
 const FIX = path.join(__dirname, 'fixtures');
 const inflate = async (b) => new Uint8Array(zlib.inflateSync(b));
-const read = (name) => core.readPublisher(fs.readFileSync(path.join(FIX, name)), inflate);
+const read = (name) => core.readPublisher(fs.readFileSync(path.join(FIX, name)), inflate, { toSvg: wmf.toSvg });
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 
@@ -74,6 +75,23 @@ test('gets the pictures out, whatever the record says they are', async () => {
   assert.ok(news.words > 1500);
 });
 
+test('clip art drawings are drawn as SVG', async () => {
+  for (const name of ['SampleBrochure.pub', 'SampleNewsletter.pub']) {
+    const r = await read(name);
+    for (const p of r.pictures.filter((x) => x.type === 'wmf')) {
+      assert.ok(p.svg, `${name}: a drawing wasn't drawn`);
+      assert.match(p.svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="[-\d. ]+" width="\d+" height="\d+">/);
+      assert.match(p.svg, /<(polygon|path|ellipse|rect|polyline|image)\b/);
+      assert.doesNotMatch(p.svg, /<script|on\w+=|javascript:/i);
+      assert.ok(p.shows);
+    }
+  }
+  assert.equal(wmf.toSvg(new Uint8Array(10)), null);
+  assert.equal(wmf.toSvg(new TextEncoder().encode('not a drawing at all, just words')), null);
+  const names = zipNames(core.makeBundle('b.pub', await read('SampleBrochure.pub'), zip));
+  assert.ok(names.includes('b/pictures/picture 01.wmf') && names.includes('b/pictures/picture 01.svg'));
+});
+
 test('the Word file has the words and the pictures', async () => {
   const r = await read('SampleBrochure.pub');
   const docx = core.makeDocx('Brochure', r, zip);
@@ -95,7 +113,8 @@ test('the zip has the Word file, the words and every picture; two files with one
   assert.ok(names.includes('My Brochure/My Brochure.docx'));
   assert.ok(names.includes('My Brochure/My Brochure (words only).txt'));
   assert.ok(names.includes('My Brochure/pictures/picture 02.gif'));
-  assert.equal(names.filter((n) => n.includes('/pictures/')).length, 8);
+  assert.equal(names.filter((n) => n.includes('/pictures/') && !n.endsWith('.svg')).length, 8);
+  assert.equal(names.filter((n) => n.endsWith('.svg')).length, 5); // one for each drawing
   const s = await read('Sample.pub');
   const both = zipNames(core.makeBundles([{ fileName: 'a.pub', result: s }, { fileName: 'A.pub', result: s }], zip));
   assert.ok(both.includes('a/a.docx') && both.includes('A (2)/A.docx'), both.join(', '));
@@ -121,10 +140,24 @@ test("things that aren't Publisher files are refused kindly, and damaged ones do
     const bad = Buffer.from(good);
     for (let k = 0; k < 20; k++) bad[Math.floor(rand() * bad.length)] = Math.floor(rand() * 256);
     try {
-      await core.readPublisher(bad, inflate);
+      await core.readPublisher(bad, inflate, { toSvg: wmf.toSvg });
     } catch (e) {
       assert.ok(e.code || e instanceof RangeError || /incorrect header|invalid/i.test(e.message), `unexpected error: ${e.stack}`);
     }
+  }
+});
+
+test('damaged drawings never crash or hang the drawing code', async () => {
+  const r = await read('SampleNewsletter.pub');
+  const good = Buffer.from(r.pictures.find((p) => p.type === 'wmf' && p.data.length > 20000).data);
+  let seed = 11;
+  const rand = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  for (let i = 0; i < 500; i++) {
+    const bad = Buffer.from(good);
+    for (let k = 0; k < 10; k++) bad[Math.floor(rand() * bad.length)] = Math.floor(rand() * 256);
+    const cut = rand() < 0.3 ? bad.subarray(0, Math.floor(rand() * bad.length)) : bad;
+    const out = wmf.toSvg(cut);
+    if (out) assert.match(out.svg, /^<svg [^>]+>.*<\/svg>$/s);
   }
 });
 
